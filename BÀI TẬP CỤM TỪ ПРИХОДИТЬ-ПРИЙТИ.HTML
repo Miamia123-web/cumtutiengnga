@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Bài Tập Cụm Từ Tiếng Nga</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-bg: linear-gradient(135deg, #4ade80 0%, #22c55e 50%, #16a34a 100%);
+            --worksheet-bg: #ffffff;
+            --border-color: #059669;
+            --text-primary: #065f46;
+            --text-secondary: #047857;
+            --accent-color: #22c55e;
+            --forest-bg: linear-gradient(180deg, #86efac 0%, #4ade80 100%);
+            --section-bg: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+        }
+        
+        [data-theme="spring"] {
+            --primary-bg: linear-gradient(135deg, #4ade80 0%, #22c55e 50%, #16a34a 100%);
+            --forest-bg: linear-gradient(180deg, #86efac 0%, #4ade80 100%);
+        }
+        
+        [data-theme="autumn"] {
+            --primary-bg: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
+            --forest-bg: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+            --border-color: #d97706;
+            --accent-color: #f59e0b;
+            --section-bg: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        }
+        
+        [data-theme="winter"] {
+            --primary-bg: linear-gradient(135deg, #0ea5e9 0%, #0284c7 50%, #0369a1 100%);
+            --forest-bg: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 100%);
+            --border-color: #0284c7;
+            --accent-color: #0ea5e9;
+            --section-bg: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+        }
+        
+        [data-theme="dark"] {
+            --primary-bg: linear-gradient(135deg, #1f2937 0%, #111827 50%, #030712 100%);
+            --worksheet-bg: #1f2937;
+            --border-color: #4b5563;
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --accent-color: #6b7280;
+            --forest-bg: linear-gradient(180deg, #374151 0%, #1f2937 100%);
+            --section-bg: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--primary-bg);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            transition: all 0.5s ease;
+        }
+        
+        .controls {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .theme-btn, .dark-mode-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            padding: 8px 15px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .theme-btn:hover, .dark-mode-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .theme-btn.active {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .worksheet {
+            width: 210mm;
+            min-height: 297mm;
+            background: var(--worksheet-bg);
+            border: 8px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            padding: 30px;
+            transition: all 0.5s ease;
+        }
+        
+        .forest-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 120px;
+            background: var(--forest-bg);
+            z-index: 1;
+            transition: all 0.5s ease;
+        }
+        
+        .trees {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            z-index: 2;
+        }
+        
+        .tree {
+            position: absolute;
+            bottom: 0;
+            font-size: 30px;
+            animation: sway 3s ease-in-out infinite;
+        }
+        
+        .tree1 { left: 10%; animation-delay: 0s; }
+        .tree2 { left: 25%; animation-delay: 0.5s; }
+        .tree3 { left: 40%; animation-delay: 1s; }
+        .tree4 { left: 60%; animation-delay: 1.5s; }
+        .tree5 { left: 80%; animation-delay: 2s; }
+        
+        @keyframes sway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+        
+        .mascot-container {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            z-index: 15;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .chibi-character {
+            font-size: 60px;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .chibi-character:hover {
+            transform: scale(1.1);
+        }
+        
+        .speech-bubble {
+            background: var(--worksheet-bg);
+            border: 3px solid var(--accent-color);
+            border-radius: 20px;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            position: relative;
+            max-width: 200px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .speech-bubble.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid var(--accent-color);
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .content {
+            position: relative;
+            z-index: 10;
+            margin-top: 140px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            transition: color 0.5s ease;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            transition: color 0.5s ease;
+        }
+        
+        .phrases-section {
+            background: var(--section-bg);
+            border: 3px solid var(--accent-color);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: color 0.5s ease;
+        }
+        
+        .phrase-item {
+            margin-bottom: 12px;
+            padding: 10px;
+            background: var(--worksheet-bg);
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-color);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: all 0.5s ease;
+        }
+        
+        .phrase-russian {
+            font-weight: 600;
+            color: #dc2626;
+            font-size: 16px;
+        }
+        
+        .phrase-vietnamese {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-top: 4px;
+            transition: color 0.5s ease;
+        }
+        
+        .exercise {
+            background: var(--worksheet-bg);
+            border: 3px solid var(--accent-color);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+        }
+        
+        .exercise-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.5s ease;
+        }
+        
+        .question {
+            margin-bottom: 12px;
+            padding: 8px 0;
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--text-primary);
+            transition: color 0.5s ease;
+        }
+        
+        .question-number {
+            font-weight: 600;
+            color: #dc2626;
+            margin-right: 8px;
+        }
+        
+        .blank {
+            display: inline-block;
+            width: 200px;
+            height: 2px;
+            background: var(--accent-color);
+            margin: 0 5px;
+            position: relative;
+            top: -2px;
+            transition: background 0.5s ease;
+        }
+        
+        .columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 15px;
+        }
+        
+        .column-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: 15px;
+            transition: color 0.5s ease;
+        }
+        
+        .column-item {
+            padding: 8px;
+            margin-bottom: 8px;
+            background: var(--section-bg);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-color);
+            font-size: 13px;
+            line-height: 1.4;
+            color: var(--text-primary);
+            transition: all 0.5s ease;
+        }
+        
+        .options {
+            margin-top: 8px;
+            font-size: 13px;
+        }
+        
+        .option {
+            margin-right: 15px;
+            color: var(--text-secondary);
+            transition: color 0.5s ease;
+        }
+        
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        
+        .particle {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.7;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .decorative-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 5;
+        }
+        
+        .leaf {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.3;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .leaf1 { top: 15%; left: 5%; animation-delay: 0s; }
+        .leaf2 { top: 25%; right: 8%; animation-delay: 1s; }
+        .leaf3 { top: 45%; left: 3%; animation-delay: 2s; }
+        .leaf4 { top: 65%; right: 5%; animation-delay: 0.5s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+        
+        .russian-decorations {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 3;
+        }
+        
+        .matryoshka {
+            position: absolute;
+            font-size: 25px;
+            opacity: 0.4;
+            animation: wobble 4s ease-in-out infinite;
+        }
+        
+        .matryoshka1 { 
+            top: 20%; 
+            left: 15%; 
+            animation-delay: 0s; 
+        }
+        
+        .matryoshka2 { 
+            top: 35%; 
+            right: 20%; 
+            animation-delay: 2s; 
+        }
+        
+        .kremlin {
+            position: absolute;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 30px;
+            opacity: 0.3;
+            animation: glow 3s ease-in-out infinite;
+        }
+        
+        .balalaika {
+            position: absolute;
+            top: 25%;
+            left: 8%;
+            font-size: 20px;
+            opacity: 0.4;
+            animation: rotate 6s linear infinite;
+        }
+        
+        .samovar {
+            position: absolute;
+            top: 30%;
+            right: 12%;
+            font-size: 22px;
+            opacity: 0.4;
+            animation: steam 2s ease-in-out infinite;
+        }
+        
+        .russian-flag {
+            position: absolute;
+            top: 18%;
+            right: 35%;
+            font-size: 18px;
+            opacity: 0.5;
+            animation: wave 3s ease-in-out infinite;
+        }
+        
+        .orthodox-cross {
+            position: absolute;
+            top: 40%;
+            left: 25%;
+            font-size: 20px;
+            opacity: 0.3;
+            animation: shine 4s ease-in-out infinite;
+        }
+        
+        .snowflake {
+            position: absolute;
+            font-size: 16px;
+            opacity: 0.3;
+            animation: drift 5s ease-in-out infinite;
+        }
+        
+        .snow1 { top: 12%; left: 30%; animation-delay: 0s; }
+        .snow2 { top: 22%; right: 40%; animation-delay: 1.5s; }
+        .snow3 { top: 38%; left: 40%; animation-delay: 3s; }
+        
+        @keyframes wobble {
+            0%, 100% { transform: rotate(-3deg) scale(1); }
+            25% { transform: rotate(3deg) scale(1.05); }
+            50% { transform: rotate(-2deg) scale(1); }
+            75% { transform: rotate(2deg) scale(1.02); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { opacity: 0.3; transform: translateX(-50%) scale(1); }
+            50% { opacity: 0.6; transform: translateX(-50%) scale(1.1); }
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes steam {
+            0%, 100% { transform: translateY(0px); opacity: 0.4; }
+            50% { transform: translateY(-5px); opacity: 0.6; }
+        }
+        
+        @keyframes wave {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        
+        @keyframes shine {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+        
+        @keyframes drift {
+            0%, 100% { transform: translateX(0px) translateY(0px) rotate(0deg); }
+            25% { transform: translateX(10px) translateY(-5px) rotate(90deg); }
+            50% { transform: translateX(-5px) translateY(-10px) rotate(180deg); }
+            75% { transform: translateX(-10px) translateY(-5px) rotate(270deg); }
+        }
+        
+        @media print {
+            body { 
+                background: white; 
+                padding: 0; 
+                margin: 0;
+            }
+            .worksheet { 
+                box-shadow: none; 
+                border: 2px solid #059669;
+                margin: 0;
+                width: 100%;
+                min-height: auto;
+                page-break-inside: avoid;
+            }
+            .controls, .particles {
+                display: none !important;
+            }
+            .forest-bg, .trees, .decorative-elements {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+            .exercise {
+                page-break-inside: avoid;
+                margin-bottom: 15px;
+            }
+            .phrases-section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body data-theme="spring">
+    <div class="controls">
+        <button class="theme-btn active" data-theme="spring">🌸 Mùa Xuân</button>
+        <button class="theme-btn" data-theme="autumn">🍂 Mùa Thu</button>
+        <button class="theme-btn" data-theme="winter">❄️ Mùa Đông</button>
+        <button class="dark-mode-btn" data-theme="dark">🌙 Chế độ tối</button>
+    </div>
+    
+    <div class="particles" id="particles"></div>
+    
+    <div class="worksheet">
+        <div class="forest-bg"></div>
+        <div class="trees">
+            <div class="tree tree1">🌲</div>
+            <div class="tree tree2">🌳</div>
+            <div class="tree tree3">🌲</div>
+            <div class="tree tree4">🌳</div>
+            <div class="tree tree5">🌲</div>
+        </div>
+        
+        <div class="mascot-container">
+            <div class="speech-bubble" id="speechBubble">Chào bạn! Tôi là Gấu Nga, sẵn sàng giúp bạn học! 🐻</div>
+            <div class="chibi-character" id="mascot">🐻</div>
+        </div>
+        
+        <div class="decorative-elements">
+            <div class="leaf leaf1">🍃</div>
+            <div class="leaf leaf2">🍀</div>
+            <div class="leaf leaf3">🍃</div>
+            <div class="leaf leaf4">🍀</div>
+        </div>
+        
+        <div class="russian-decorations">
+            <div class="matryoshka matryoshka1">🪆</div>
+            <div class="matryoshka matryoshka2">🪆</div>
+            <div class="kremlin">🏰</div>
+            <div class="balalaika">🎻</div>
+            <div class="samovar">🫖</div>
+            <div class="russian-flag">🇷🇺</div>
+            <div class="orthodox-cross">☦️</div>
+            <div class="snowflake snow1">❄️</div>
+            <div class="snowflake snow2">❄️</div>
+            <div class="snowflake snow3">❄️</div>
+        </div>
+        
+        <div class="content">
+            <div class="header">
+                <h1 class="title">Bài Tập Luyện Tập Cụm Từ Tiếng Nga</h1>
+
+            </div>
+            
+            <div class="phrases-section">
+                <h2 class="section-title">🌟 Cụm từ cần nhớ:</h2>
+                <div class="phrase-item">
+                    <div class="phrase-russian">1. Приходи́ть / прийти́ в себя́</div>
+                    <div class="phrase-vietnamese">– tỉnh lại sau khi mất ý thức; đưa ai đó trở lại thực tế</div>
+                </div>
+                <div class="phrase-item">
+                    <div class="phrase-russian">2. Приходи́ть / прийти́ к вы́воду</div>
+                    <div class="phrase-vietnamese">– đi đến kết luận, rút ra kết quả</div>
+                </div>
+                <div class="phrase-item">
+                    <div class="phrase-russian">3. Приходи́ть / прийти́ в го́лову</div>
+                    <div class="phrase-vietnamese">– nảy ra suy nghĩ, ý tưởng</div>
+                </div>
+                <div class="phrase-item">
+                    <div class="phrase-russian">4. Приходи́ть / прийти́ в восто́рг</div>
+                    <div class="phrase-vietnamese">– vui mừng, phấn khích</div>
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3 class="exercise-title">📝 Bài tập 1: Chọn cụm từ phù hợp để điền vào chỗ trống.</h3>
+                <div class="question">
+                    <span class="question-number">1.</span>После аварии он долго не мог <span class="blank"></span> и не помнил, что произошло.
+                </div>
+                <div class="question">
+                    <span class="question-number">2.</span>Учёные <span class="blank"></span> о том, что климат на Земле меняется.
+                </div>
+                <div class="question">
+                    <span class="question-number">3.</span>Мне вдруг <span class="blank"></span> отличная идея для подарка маме.
+                </div>
+                <div class="question">
+                    <span class="question-number">4.</span>Дети <span class="blank"></span> от похода в цирк и весь вечер рассказывали о представлении.
+                </div>
+                <div class="question">
+                    <span class="question-number">5.</span>Врач помог пациенту <span class="blank"></span> после обморока.
+                </div>
+                <div class="question">
+                    <span class="question-number">6.</span>Родители <span class="blank"></span> от успехов своего сына в школе.
+                </div>
+                <div class="question">
+                    <span class="question-number">7.</span>После долгих исследований профессор <span class="blank"></span>, что его теория верна.
+                </div>
+                <div class="question">
+                    <span class="question-number">8.</span>Ей <span class="blank"></span> мысль позвонить старой подруге.
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3 class="exercise-title">🔗 Bài tập 2: Nối phần đầu câu ở cột A với phần kết thúc phù hợp ở cột B.</h3>
+                <div class="columns">
+                    <div>
+                        <div class="column-title">Cột A</div>
+                        <div class="column-item">1. После долгих размышлений мы пришли</div>
+                        <div class="column-item">2. Когда он увидел результаты экзамена, то пришёл</div>
+                        <div class="column-item">3. Вчера мне в голову пришла</div>
+                        <div class="column-item">4. После операции больной медленно приходил</div>
+                        <div class="column-item">5. Туристы пришли</div>
+                        <div class="column-item">6. Вдруг ей пришла</div>
+                        <div class="column-item">7. Родители пришли</div>
+                    </div>
+                    <div>
+                        <div class="column-title">Cột B</div>
+                        <div class="column-item">a) в восторг от своих высоких оценок</div>
+                        <div class="column-item">b) к выводу, что нужно переехать в другой город</div>
+                        <div class="column-item">c) замечательная мысль о том, как решить эту проблему</div>
+                        <div class="column-item">d) в себя и постепенно вспоминал произошедшее</div>
+                        <div class="column-item">e) в восторг от красоты древнего храма</div>
+                        <div class="column-item">f) в голову идея организовать семейный праздник</div>
+                        <div class="column-item">g) к выводу о необходимости строгой дисциплины</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3 class="exercise-title">✅ Bài tập 3: Chọn một đáp án đúng trong số các phương án đã cho.</h3>
+                <div class="question">
+                    <span class="question-number">1.</span>После концерта зрители __________:
+                    <div class="options">
+                        <span class="option">a) пришли в себя</span>
+                        <span class="option">b) пришли в восторг</span>
+                        <span class="option">c) пришли к выводу</span>
+                    </div>
+                </div>
+                <div class="question">
+                    <span class="question-number">2.</span>Детектив долго думал и наконец __________:
+                    <div class="options">
+                        <span class="option">a) пришёл в голову</span>
+                        <span class="option">b) пришёл к выводу</span>
+                        <span class="option">c) пришёл в восторг</span>
+                    </div>
+                </div>
+                <div class="question">
+                    <span class="question-number">3.</span>Мне внезапно __________ странная мысль:
+                    <div class="options">
+                        <span class="option">a) пришла в себя</span>
+                        <span class="option">b) пришла в голову</span>
+                        <span class="option">c) пришла к выводу</span>
+                    </div>
+                </div>
+                <div class="question">
+                    <span class="question-number">4.</span>После обморока она медленно __________:
+                    <div class="options">
+                        <span class="option">a) приходила в себя</span>
+                        <span class="option">b) приходила в восторг</span>
+                        <span class="option">c) приходила к выводу</span>
+                    </div>
+                </div>
+                <div class="question">
+                    <span class="question-number">5.</span>Туристы __________ от красоты замка:
+                    <div class="options">
+                        <span class="option">a) пришли в себя</span>
+                        <span class="option">b) пришли в восторг</span>
+                        <span class="option">c) пришли к выводу</span>
+                    </div>
+                </div>
+                <div class="question">
+                    <span class="question-number">6.</span>Учёному __________ гениальная идея:
+                    <div class="options">
+                        <span class="option">a) пришла в себя</span>
+                        <span class="option">b) пришла в голову</span>
+                        <span class="option">c) пришла в восторг</span>
+                    </div>
+                </div>
+                <div class="question">
+                    <span class="question-number">7.</span>После анализа данных команда __________:
+                    <div class="options">
+                        <span class="option">a) пришла в себя</span>
+                        <span class="option">b) пришла в голову</span>
+                        <span class="option">c) пришла к выводу</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3 class="exercise-title">🔍 Bài tập 4: Tìm và sửa lỗi trong các câu cho dưới đây:</h3>
+                <div class="question">
+                    <span class="question-number">1.</span>Мне пришла в восторг интересная идея.
+                </div>
+                <div class="question">
+                    <span class="question-number">2.</span>Он пришёл в голову от красивой музыки.
+                </div>
+                <div class="question">
+                    <span class="question-number">3.</span>После анализа данных мы пришли в себя о важности этой проблемы.
+                </div>
+                <div class="question">
+                    <span class="question-number">4.</span>Больной пришёл к выводу после операции.
+                </div>
+                <div class="question">
+                    <span class="question-number">5.</span>Детям пришло в голову от подарков на день рождения.
+                </div>
+                <div class="question">
+                    <span class="question-number">6.</span>Учёный пришёл в восторг к новому открытию.
+                </div>
+                <div class="question">
+                    <span class="question-number">7.</span>Ей пришла к выводу интересная мысль о работе.
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3 class="exercise-title">✏️ Bài tập 5: Tạo câu hoàn chỉnh sử dụng các từ gợi ý và cụm từ đã học.</h3>
+                <div class="question">
+                    <span class="question-number">1.</span>студенты / экскурсия / музей / восторг
+                </div>
+                <div class="question">
+                    <span class="question-number">2.</span>исследователи / эксперимент / вывод
+                </div>
+                <div class="question">
+                    <span class="question-number">3.</span>писатель / новый сюжет / голова
+                </div>
+                <div class="question">
+                    <span class="question-number">4.</span>спортсмен / травма / себя
+                </div>
+                <div class="question">
+                    <span class="question-number">5.</span>зрители / концерт / восторг
+                </div>
+                <div class="question">
+                    <span class="question-number">6.</span>врач / диагноз / вывод
+                </div>
+                <div class="question">
+                    <span class="question-number">7.</span>режиссёр / идея фильма / голова
+                </div>
+                <div class="question">
+                    <span class="question-number">8.</span>пациент / операция / себя
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Mascot messages for different interactions
+        const mascotMessages = [
+            "Отлично! Продолжайте изучать! 🎉",
+            "Вы делаете большие успехи! 📚",
+            "Русский язык прекрасен, не так ли? 💫",
+            "Помните: практика - ключ к успеху! 🔑",
+            "Я верю в вас! Вперёд! 💪",
+            "Каждая ошибка - это урок! 🌟",
+            "Вы становитесь лучше с каждым днём! 🚀",
+            "Изучение языка - это приключение! 🗺️"
+        ];
+        
+        const seasonalMessages = {
+            spring: ["Весна - время новых знаний! 🌸", "Растите как цветы весной! 🌺"],
+            autumn: ["Осень - время собирать знания! 🍂", "Мудрость приходит с опытом! 🍁"],
+            winter: ["Зима - время уютного обучения! ❄️", "Согревайтесь знаниями! ☃️"],
+            dark: ["Учитесь даже в темноте! 🌙", "Знания светят ярче звёзд! ✨"]
+        };
+        
+        // Mascot interaction
+        const mascot = document.getElementById('mascot');
+        const speechBubble = document.getElementById('speechBubble');
+        let messageIndex = 0;
+        
+        function showMascotMessage(message) {
+            speechBubble.textContent = message;
+            speechBubble.classList.add('show');
+            setTimeout(() => {
+                speechBubble.classList.remove('show');
+            }, 3000);
+        }
+        
+        mascot.addEventListener('click', () => {
+            const currentTheme = document.body.getAttribute('data-theme');
+            let messages = mascotMessages;
+            
+            if (seasonalMessages[currentTheme]) {
+                messages = [...mascotMessages, ...seasonalMessages[currentTheme]];
+            }
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            showMascotMessage(randomMessage);
+            messageIndex = (messageIndex + 1) % messages.length;
+        });
+        
+        // Show initial message
+        setTimeout(() => {
+            speechBubble.classList.add('show');
+            setTimeout(() => {
+                speechBubble.classList.remove('show');
+            }, 4000);
+        }, 1000);
+        
+        // Theme switching
+        const themeButtons = document.querySelectorAll('.theme-btn, .dark-mode-btn');
+        
+        themeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const theme = button.getAttribute('data-theme');
+                document.body.setAttribute('data-theme', theme);
+                
+                // Update active button
+                themeButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                // Update particles and trees based on theme
+                updateParticles(theme);
+                updateTrees(theme);
+                
+                // Show theme change message
+                const themeMessages = {
+                    spring: "Chào mừng mùa xuân! 🌸",
+                    autumn: "Mùa thu đẹp quá! 🍂", 
+                    winter: "Mùa đông lạnh lẽo! ❄️",
+                    dark: "Chế độ tối thoải mái! 🌙"
+                };
+                showMascotMessage(themeMessages[theme]);
+            });
+        });
+        
+        // Particle system
+        function createParticle(theme) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            const particles = {
+                spring: ['🌸', '🌺', '🌼', '🦋', '🍃'],
+                autumn: ['🍂', '🍁', '🌰', '🎃', '🦔'],
+                winter: ['❄️', '⭐', '🌟', '☃️', '🔮'],
+                dark: ['⭐', '🌟', '✨', '🌙', '💫']
+            };
+            
+            const themeParticles = particles[theme] || particles.spring;
+            particle.textContent = themeParticles[Math.floor(Math.random() * themeParticles.length)];
+            
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            
+            return particle;
+        }
+        
+        function updateParticles(theme) {
+            const particlesContainer = document.getElementById('particles');
+            particlesContainer.innerHTML = '';
+            
+            // Create 15 particles
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const particle = createParticle(theme);
+                    particlesContainer.appendChild(particle);
+                    
+                    // Remove particle after animation
+                    setTimeout(() => {
+                        if (particle.parentNode) {
+                            particle.parentNode.removeChild(particle);
+                        }
+                    }, 5000);
+                }, i * 200);
+            }
+        }
+        
+        function updateTrees(theme) {
+            const trees = document.querySelectorAll('.tree');
+            const treeTypes = {
+                spring: ['🌲', '🌳', '🌸', '🌺', '🌿'],
+                autumn: ['🍂', '🌳', '🍁', '🌲', '🎃'],
+                winter: ['🌲', '🎄', '☃️', '🌨️', '🏔️'],
+                dark: ['🌲', '🌳', '🦇', '🌙', '👻']
+            };
+            
+            const themeTreeTypes = treeTypes[theme] || treeTypes.spring;
+            trees.forEach((tree, index) => {
+                tree.textContent = themeTreeTypes[index % themeTreeTypes.length];
+            });
+        }
+        
+        // Initialize particles with spring theme
+        updateParticles('spring');
+        
+        // Continuous particle generation
+        setInterval(() => {
+            const currentTheme = document.body.getAttribute('data-theme');
+            const particlesContainer = document.getElementById('particles');
+            
+            if (particlesContainer.children.length < 10) {
+                const particle = createParticle(currentTheme);
+                particlesContainer.appendChild(particle);
+                
+                setTimeout(() => {
+                    if (particle.parentNode) {
+                        particle.parentNode.removeChild(particle);
+                    }
+                }, 5000);
+            }
+        }, 800);
+        
+        // Random mascot messages
+        setInterval(() => {
+            if (!speechBubble.classList.contains('show')) {
+                const currentTheme = document.body.getAttribute('data-theme');
+                let messages = mascotMessages;
+                
+                if (seasonalMessages[currentTheme]) {
+                    messages = [...mascotMessages, ...seasonalMessages[currentTheme]];
+                }
+                
+                if (Math.random() < 0.3) { // 30% chance
+                    const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                    showMascotMessage(randomMessage);
+                }
+            }
+        }, 10000);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'972abc5cb39e1114',t:'MTc1NTc4NTY1Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
